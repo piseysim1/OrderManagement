@@ -1,0 +1,60 @@
+## .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]inaries/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options/temp files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.bak
+*.cache
+*.tmp
+*.temp
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.orig
+
+# Build results & NuGet
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snk
+*.tlb
+*.tli
+*.tlh
+*.vsix
+*.publishxml
+*.pubxml
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Local secrets & environment files (never commit connection strings/keys)
+appsettings.*.json
+!appsettings.Example.json
+*.local.json
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
