@@ -20,6 +20,7 @@ namespace OrderService.Config
                 .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
                 .MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Warning)
                 .MinimumLevel.Override("Microsoft.AspNetCore.Server.Kestrel", Serilog.Events.LogEventLevel.Error)
+                .MinimumLevel.Override("LuckyPennySoftware.AutoMapper.License", Serilog.Events.LogEventLevel.Error)
                 .Enrich.FromLogContext()
                 .WriteTo.Console()
                 .WriteTo.File(

@@ -1,4 +1,5 @@
-﻿using OpenTelemetry.Logs;
+﻿using System.Diagnostics;
+using OpenTelemetry.Logs;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -8,12 +9,12 @@ namespace OrderService.Observability;
 public static class Telemetry
 {
     public const string ServiceName = "OrderService";
+    public static readonly ActivitySource ActivitySource = new(ServiceName);
 
     public static WebApplicationBuilder AddOrderTelemetry(this WebApplicationBuilder builder)
     {
-        var otlpEndpoint = builder.Configuration["OpenTelemetry:OtlpEndpoint"];
+        var otlpEndpoint = builder.Configuration["OpenTelemetry:Endpoint"];
 
-        // 1. Send ILogger logs into OpenTelemetry
         builder.Logging.AddOpenTelemetry(logging =>
         {
             logging.IncludeScopes = true;
@@ -31,15 +32,16 @@ public static class Telemetry
             }
         });
 
-        // 2. Configure Traces & Metrics
         builder.Services.AddOpenTelemetry()
             .ConfigureResource(resource =>
                 resource.AddService(serviceName: ServiceName))
             .WithTracing(tracing =>
             {
                 tracing
+                    .AddSource(ServiceName) 
                     .AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation();
+
                 if (!string.IsNullOrWhiteSpace(otlpEndpoint))
                 {
                     tracing.AddOtlpExporter(options => options.Endpoint = new Uri(otlpEndpoint));
